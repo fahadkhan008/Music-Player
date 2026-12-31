@@ -4,7 +4,10 @@
 #include <chrono>
 #include "menu-ui.h"
 #include "functions.h"
+
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 // to enable the ansi colors in terminal
 #ifndef ENABLE_VIRTUAL_TERMINAL_PROCESSING
@@ -14,11 +17,13 @@
 using namespace std;
 
 void enableVirtualTerminal() {
-    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
-    DWORD dwMode = 0;
-    GetConsoleMode(hOut, &dwMode);
-    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
-    SetConsoleMode(hOut, dwMode);
+    #ifdef _WIN32
+        HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+        DWORD dwMode = 0;
+        GetConsoleMode(hOut, &dwMode);
+        dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+        SetConsoleMode(hOut, dwMode);
+    #endif
 }
 
 int main() {
@@ -53,7 +58,11 @@ int main() {
             case 2:
                 printHeader();
                 player.playSong();
-                showNowPlaying(player.current->title); // Display now playing song along with volume and buffering animations
+
+                if (!player.current) break;
+
+                // Display now playing song along with volume and buffering animations
+                showNowPlaying(player.current->title);
                 break;
 
             case 3:
