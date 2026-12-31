@@ -22,17 +22,16 @@ Welcome to **C++ Music Player**, a sleek and interactive command-line applicatio
 ## 🛠️ How It Works
 
 - Every song is stored as a `struct Song` node with:
-- `title`, `filepath`, `next`, and `prev`
+- `title`, `filepath`, `next`, `prev`, and `sound`.
 - The app tracks a `head` and `current` pointer for the playlist.
-- On selecting a song, it opens the file using windows API (ShellExecute)
 
 ---
 
 ### 🔧 Requirements:
 
 - chcp 65001  -> Run in the terminal to set the code page to UTF-8.
-- Windows OS (required for `ShellExecute`)
 - Updated version of g++ compiler (MinGW / CodeBlocks / VSCode setup)
+- CMake (v4.5.0)
 - Some media files like(MP3, MP4, WAV)
 
 ---
@@ -41,23 +40,37 @@ Welcome to **C++ Music Player**, a sleek and interactive command-line applicatio
 
 ```bash
 music-player/
-├── main.cpp         # Entry point with menu logic
-├── functions.h      # Core functionalities (add/play/next/etc.)
-├── menu-ui.h        # UI elements (colors, header, menu)
-├── README.md        # You’re reading it 🙂
+├── CMakeLists.txt         # CMakeLists file to compile code
+├── external
+│   └── miniaudio
+│       ├── miniaudio.c    # miniaudio lib implementation
+│       └── miniaudio.h    # miniaudio lib header
+├── README.md              # You’re reading it 🙂
+└── src
+    ├── functions.h        # Core functionalities (add/play/next/etc.)
+    ├── main.cpp           # Entry point with menu logic
+    └── menu-ui.h          # UI elements (colors, header, menu)
 ```
 
 ---
 
 ### 🛠 Steps to Run
 
-1. **Clone the Repository**
+**Download & Install**
+
 ```bash
 git clone https://github.com/fahadkhan008/Music-Player
-cd Music-Player
-g++ main.cpp -o main.exe                # compile the file
-./main.exe                              # run the project
-C:\\Users\\YourName\\Music\\song1.mp3   # path format like that
+cd Music-Player/
+mkdir build/                # create a build directory
+cmake -S . -B build         # build the project
+cmake --build build         # compile the code
+./build/melodify.exe        # run the project (Windows)
+./build/melodify            # run the project (Linux)
+```
 
+**Path format**
 
-
+```bash
+C:\\Users\\YourName\\Music\\song1.mp3   # Windows path format
+/home/YourName/Music/song1.mp3          # Linux path format
+```
